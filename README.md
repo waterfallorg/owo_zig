@@ -5,6 +5,19 @@
 **owo** is a multithreaded CLI tool written in [Zig](https://ziglang.org/) that walks a directory tree and serialises every source file into one beautifully-formatted Markdown document.
 It's the perfect companion for feeding a full codebase to an LLM (Claude, ChatGPT, Gemini, etc.) as a single context window.
 
+> **⚠️ Beta:** This is a **v0.1.0-beta** release. The core functionality works, but there may be edge cases and bugs. Please report issues on GitHub!
+
+---
+
+## 📌 About This Port
+
+This is a **Zig port** of the original [`owo`](https://github.com/waterfallorg/owo) written in Rust. The Zig version:
+- Has **zero external dependencies** — pure Zig standard library
+- Is **statically linked** — single binary, no runtime dependencies
+- Maintains **feature parity** with the Rust original (parallel reads, gitignore support, pattern filtering)
+
+Both versions produce identical output — choose whichever fits your ecosystem!
+
 ---
 
 ## ✨ Features
@@ -25,20 +38,23 @@ It's the perfect companion for feeding a full codebase to an LLM (Claude, ChatGP
 
 ### Pre-built binaries
 
-Head to the [Releases](https://github.com/waterfallorg/owo/releases) page, download the binary for your platform, and place it somewhere on your `$PATH`.
+Head to the [Releases](https://github.com/waterfallorg/owo_zig/releases) page, download the binary for your platform, and place it somewhere on your `$PATH`.
 
 ```sh
-# Linux / macOS example
-curl -Lo owo https://github.com/waterfallorg/owo/releases/latest/download/owo-linux-x86_64
+# Linux x86_64
+curl -Lo owo https://github.com/waterfallorg/owo_zig/releases/latest/download/owo-linux-x86_64
 chmod +x owo
 sudo mv owo /usr/local/bin/
+
+# Verify installation
+owo --version
 ```
 
-### Build from source (requires Zig ≥ 0.14.0)
+### Build from source (requires Zig ≥ 0.15.0)
 
 ```sh
-git clone https://github.com/waterfallorg/owo.git ~/Codes/Waterfall.Org/owo
-cd ~/Codes/Waterfall.Org/owo
+git clone https://github.com/waterfallorg/owo_zig.git
+cd owo_zig
 zig build -Doptimize=ReleaseFast
 # Binary lands at ./zig-out/bin/owo
 ```
@@ -144,10 +160,10 @@ No mutex is needed during file reading because each worker writes to its own pre
 
 ## 🤝 Contributing
 
-Issues and pull requests are welcome on [GitHub](https://github.com/waterfallorg/owo).
+Issues and pull requests are welcome on [GitHub](https://github.com/waterfallorg/owo_zig).
 
-**Organisation:** [Waterfall.Org](https://github.com/waterfallorg)  
-**Local path:** `~/Codes/Waterfall.Org/owo`
+**Organisation:** [Waterfall.Org](https://github.com/waterfallorg)
+**Original Rust version:** [waterfallorg/owo](https://github.com/waterfallorg/owo)
 
 ---
 
